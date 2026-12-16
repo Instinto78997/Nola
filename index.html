@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nola Café &amp; Cocina — Café de Especialidad y Brunch en Bucaramanga</title>
+  <meta name="description" content="Nola Café &amp; Cocina (@nola.bga). Café de especialidad, panadería artesanal de masa madre, brunch y reservas en Cabecera del Llano, Bucaramanga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/menu-data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="status-badge">
+        <span id="statusDot" class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Consultando horario de Cabecera...</span>
+      </div>
+      <div>
+        <span>Cra. 35A #46-73, Cabecera del Llano, Bucaramanga</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header id="siteHeader" class="site-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand-mark" aria-label="Nola Café y Cocina Inicio">
+        <span class="brand-name">Nola</span>
+        <span class="brand-sub">Café &amp; Cocina</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#carta" class="nav-link">La Carta</a>
+        <a href="#experiencia" class="nav-link">El Espacio</a>
+        <a href="#horarios" class="nav-link">Horarios y Ubicación</a>
+        <a href="#reservar" class="nav-link">Reservar Mesa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://www.instagram.com/nola.bga/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          @nola.bga
+        </a>
+        <a href="#reservar" class="btn btn-primary">
+          Reservar
+        </a>
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Menú móvil">
+    <ul class="mobile-nav-list">
+      <li><a href="#carta" class="mobile-nav-link">La Carta</a></li>
+      <li><a href="#experiencia" class="mobile-nav-link">El Espacio</a></li>
+      <li><a href="#horarios" class="mobile-nav-link">Horarios y Ubicación</a></li>
+      <li><a href="#reservar" class="mobile-nav-link">Reservar Mesa</a></li>
+    </ul>
+    <div>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        Cra. 35A #46-73, Cabecera del Llano, Bucaramanga
+      </p>
+      <a href="#reservar" class="btn btn-primary" style="width: 100%;">Reservar ahora</a>
+    </div>
+  </div>
+
+  <main id="inicio">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Cabecera del Llano · Bucaramanga</span>
+          <h1 class="display-title hero-title">
+            Café de especialidad, <em>masa madre</em> y cocina sin prisa.
+          </h1>
+          <p class="hero-lead">
+            En Nola celebramos los desayunos largos, la panadería horneada cada mañana y el café de origen en un rincón sereno de Cabecera.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#reservar" class="btn btn-primary">
+              <span>Reservar mesa</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#carta" class="btn btn-outline">Explorar la carta</a>
+          </div>
+
+          <dl class="hero-meta-grid">
+            <div class="hero-meta-item">
+              <dt>Horario Hoy</dt>
+              <dd id="todayHoursText">9:00 a.m. - 8:00 p.m.</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Especialidad</dt>
+              <dd>Brunch &amp; Panadería</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Contacto Directo</dt>
+              <dd>+57 315 063 9054</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-frame">
+            <img
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+              alt="Interior luminoso de cafetería de especialidad y mesas de brunch en Nola"
+            >
+          </figure>
+          <aside class="hero-floating-card" aria-label="Destacado de temporada">
+            <div class="card-label">Horneado Diario</div>
+            <p>Cinnamon roll de miso y naranja, tostadas en masa madre y filtrados de origen.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="carta" class="menu-section">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow">Menú de la Casa</span>
+            <h2 class="section-heading">La Carta</h2>
+          </div>
+          <p class="section-desc">
+            Selecciona tus platos favoritos para tenerlos como referencia al momento de confirmar tu mesa, o filtra según el momento del día.
+          </p>
+        </div>
+
+        <div class="menu-controls">
+          <div id="menuTabs" class="menu-tabs" role="tablist" aria-label="Categorías del menú"></div>
+          <div class="menu-search-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="menuSearch" class="sr-only">Buscar en la carta</label>
+            <input id="menuSearch" class="menu-search" type="search" placeholder="Buscar plato, ingrediente o café...">
+          </div>
+        </div>
+
+        <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+
+        <div id="preselectBar" class="preselect-bar" hidden>
+          <div id="preselectSummary" class="preselect-summary"></div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button id="btnClearPreselect" type="button" class="btn-ghost">Limpiar</button>
+            <button id="btnApplyPreselect" type="button" class="btn btn-primary">Llevar a mi reserva</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story / Atmosphere Section -->
+    <section id="experiencia" class="story-section">
+      <div class="container story-grid">
+        <div class="story-gallery">
+          <figure class="story-photo">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85"
+              alt="Preparación de café de especialidad en barra"
+              loading="lazy"
+            >
+          </figure>
+          <figure class="story-photo is-offset">
+            <img
+              src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85"
+              alt="Panadería artesanal de masa madre recién horneada"
+              loading="lazy"
+            >
+          </figure>
+        </div>
+
+        <div>
+          <span class="eyebrow">Filosofía Nola</span>
+          <h2 class="section-heading" style="margin-top: 0.75rem;">
+            Fermentación lenta, tueste preciso y calidez de barrio.
+          </h2>
+
+          <div class="story-pillars">
+            <div class="pillar-item">
+              <span class="pillar-num">01</span>
+              <div>
+                <h3>Panadería de masa madre</h3>
+                <p>Cada tostada, sánduche y pizza nace de fermentaciones prolongadas que priorizan textura, sabor y digestibilidad.</p>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">02</span>
+              <div>
+                <h3>Barra de café de especialidad</h3>
+                <p>Trabajamos con microlotes seleccionados para métodos filtrados, espresso calibrado y extracciones en frío de 18 horas.</p>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">03</span>
+              <div>
+                <h3>Del desayuno al tardeo</h3>
+                <p>Un mismo espacio que acompaña la primera taza de la mañana, reuniones de trabajo y tardes de pizza y repostería.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservar" class="reserve-section">
+      <div class="container reserve-layout">
+        <div class="reserve-info">
+          <span class="eyebrow">Mesas &amp; Grupos</span>
+          <h2 class="section-heading" style="margin-top: 0.75rem;">Reserva tu mesa</h2>
+          <p class="section-desc" style="margin-top: 1rem;">
+            Asegura tu lugar para brunch, reuniones o tardes de café. Al completar el formulario recibirás un código de solicitud listo para confirmar por WhatsApp o Instagram DM.
+          </p>
+
+          <div class="reserve-notes">
+            <div class="reserve-note-row">
+              <span>Tolerancia</span>
+              <strong>15 minutos de espera</strong>
+            </div>
+            <div class="reserve-note-row">
+              <span>Grupos (+8)</span>
+              <strong>Confirmación previa por WhatsApp</strong>
+            </div>
+            <div class="reserve-note-row">
+              <span>Mascotas</span>
+              <strong>Bienvenidas en zona terraza</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="reserve-card">
+          <form id="reserveForm" class="form-grid" novalidate>
+            <div class="form-field">
+              <label for="resDate" class="form-label">Fecha</label>
+              <input id="resDate" name="date" type="date" class="form-input" required>
+              <span id="resDateError" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="resTime" class="form-label">Hora disponible</label>
+              <select id="resTime" name="time" class="form-select" required></select>
+              <span id="resTimeError" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="resGuests" class="form-label">Personas</label>
+              <select id="resGuests" name="guests" class="form-select">
+                <option value="1 persona">1 persona</option>
+                <option value="2 personas" selected>2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+                <option value="5 personas">5 personas</option>
+                <option value="6 personas">6 personas</option>
+                <option value="7 - 10 personas">7 - 10 personas</option>
+                <option value="Más de 10 personas">Más de 10 personas</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="resPhone" class="form-label">WhatsApp / Teléfono</label>
+              <input id="resPhone" name="phone" type="tel" class="form-input" placeholder="+57 300 000 0000" required>
+              <span id="resPhoneError" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-field is-full">
+              <label for="resName" class="form-label">Nombre completo</label>
+              <input id="resName" name="name" type="text" class="form-input" placeholder="¿A nombre de quién reservamos?" required>
+              <span id="resNameError" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-field is-full">
+              <span class="form-label">Preferencia de ambiente</span>
+              <div class="zone-options">
+                <div class="zone-option">
+                  <input id="zoneSalon" type="radio" name="zone" value="Salón Principal" checked>
+                  <label for="zoneSalon">
+                    <strong>Salón Principal</strong>
+                    <span>Mesa interior</span>
+                  </label>
+                </div>
+                <div class="zone-option">
+                  <input id="zoneTerraza" type="radio" name="zone" value="Terraza">
+                  <label for="zoneTerraza">
+                    <strong>Terraza</strong>
+                    <span>Aire libre · Pet friendly</span>
+                  </label>
+                </div>
+                <div class="zone-option">
+                  <input id="zoneBarra" type="radio" name="zone" value="Barra de Café">
+                  <label for="zoneBarra">
+                    <strong>Barra de Café</strong>
+                    <span>Cerca a filtrados</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field is-full">
+              <label for="resNotes" class="form-label">Notas, alergias u ocasión especial (opcional)</label>
+              <textarea id="resNotes" name="notes" rows="3" class="form-textarea" placeholder="Ej. Celebración de cumpleaños, mesa tranquila, alergia a frutos secos..."></textarea>
+            </div>
+
+            <div class="form-field is-full">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Generar solicitud de reserva
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation Ticket -->
+          <div id="ticketBox" class="ticket-box" hidden aria-live="polite">
+            <div class="ticket-header">
+              <div>
+                <span class="eyebrow">Solicitud Lista</span>
+                <h3 style="font-family: var(--font-display); font-size: 1.75rem; margin-top: 0.25rem;">
+                  Resumen de Reserva
+                </h3>
+              </div>
+              <span id="ticketCode" class="ticket-code">NOLA-0000</span>
+            </div>
+
+            <dl id="ticketDetails" class="ticket-details"></dl>
+
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+              Envía este resumen directamente al WhatsApp de Nola para confirmación inmediata o cópialo para enviarlo por Instagram DM (@nola.bga).
+            </p>
+
+            <div class="ticket-actions">
+              <a id="btnWhatsappConfirm" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Confirmar por WhatsApp
+              </a>
+              <button id="btnCopyReservation" type="button" class="btn btn-outline">
+                Copiar para Instagram DM
+              </button>
+              <button id="btnNewReservation" type="button" class="btn-ghost">
+                Nueva reserva
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Hours Section -->
+    <section id="horarios" class="visit-section">
+      <div class="container visit-grid">
+        <div>
+          <span class="eyebrow">Visítanos</span>
+          <h2 class="section-heading" style="margin-top: 0.75rem;">Horarios de atención</h2>
+          <p class="section-desc" style="margin-top: 0.75rem;">
+            Te esperamos en Cabecera del Llano. Recomendamos reservar los fines de semana para franjas de brunch.
+          </p>
+
+          <table class="schedule-table" aria-label="Horarios semanales de Nola Café">
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+
+        <div class="map-card">
+          <div>
+            <span class="eyebrow">Dirección</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.85rem; margin-top: 0.5rem;">
+              Cra. 35A #46-73, Cabecera del Llano
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.35rem;">
+              Bucaramanga, Santander · Colombia
+            </p>
+          </div>
+
+          <iframe
+            class="map-embed"
+            title="Mapa de ubicación de Nola Café en Cabecera del Llano, Bucaramanga"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-73.1155%2C7.1125%2C-73.1065%2C7.1195&layer=mapnik"
+          ></iframe>
+
+          <div class="contact-links">
+            <a href="https://www.google.com/maps/search/?api=1&query=Cra.+35A+%2346-73,+Cabecera+del+Llano,+Bucaramanga" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Abrir en Google Maps
+            </a>
+            <button id="btnCopyAddress" type="button" class="btn btn-outline">
+              Copiar dirección
+            </button>
+            <a href="https://www.instagram.com/nola.bga/" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="display: inline-flex; align-items: center;">
+              Instagram @nola.bga
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-name" style="color: var(--text-inverse);">Nola</span>
+          <p style="font-size: 0.875rem; color: rgba(244, 241, 234, 0.68); max-width: 34ch; margin-top: 0.6rem;">
+            Café de especialidad, panadería artesanal y cocina de brunch en el corazón de Cabecera del Llano, Bucaramanga.
+          </p>
+        </div>
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap;">
+          <div>
+            <p style="font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #D79078; margin-bottom: 0.75rem;">Navegación</p>
+            <ul style="display: grid; gap: 0.5rem; font-size: 0.875rem;">
+              <li><a href="#carta">La Carta</a></li>
+              <li><a href="#experiencia">El Espacio</a></li>
+              <li><a href="#reservar">Reservar Mesa</a></li>
+              <li><a href="#horarios">Horarios</a></li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #D79078; margin-bottom: 0.75rem;">Contacto</p>
+            <ul style="display: grid; gap: 0.5rem; font-size: 0.875rem;">
+              <li><a href="https://www.instagram.com/nola.bga/" target="_blank" rel="noopener noreferrer">Instagram (@nola.bga)</a></li>
+              <li><a href="https://wa.me/573150639054" target="_blank" rel="noopener noreferrer">WhatsApp: +57 315 063 9054</a></li>
+              <li>Cra. 35A #46-73, Bucaramanga</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Nola Café &amp; Cocina · Bucaramanga, Colombia</span>
+        <span>Diseño editorial web · @nola.bga</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
